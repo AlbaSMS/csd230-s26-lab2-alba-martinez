@@ -36,6 +36,12 @@ public abstract class ProductEntity implements Serializable, SaleableItem {
     public Set<CartEntity> getCarts() { return carts; }
     public void setCarts(Set<CartEntity> carts) { this.carts = carts; }
 
+    @ManyToMany(mappedBy = "products")
+    private Set<OrderEntity> orders = new java.util.HashSet<>();
+
+    public Set<OrderEntity> getOrders() { return orders; }
+    public void setOrders(Set<OrderEntity> orders) { this.orders = orders; }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

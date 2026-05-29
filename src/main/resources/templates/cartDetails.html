@@ -3,11 +3,11 @@
 <head><title>Your Shopping Cart</title></head>
 <body>
 <h1>Your Shopping Cart</h1>
-<div th:if="${cart.products.empty}">
+<div th:if="${#lists.isEmpty(cart.products)}">
     <p>Your cart is empty. <a th:href="@{/books}">Go shopping!</a></p>
 </div>
 
-<table border="1" th:unless="${cart.products.empty}">
+<table border="1" th:unless="${#lists.isEmpty(cart.products)}">
     <thead>
     <tr>
         <th>Item</th>
@@ -31,6 +31,14 @@
     </tr>
     </tbody>
 </table>
+<br/>
+<!-- Checkout Button -->
+<form th:action="@{/cart/checkout}" method="post"
+      th:unless="${#lists.isEmpty(cart.products)}">
+    <button type="submit">
+        Checkout
+    </button>
+</form>
 <br/>
 <a th:href="@{/books}">Back to Store</a>
 </body>
